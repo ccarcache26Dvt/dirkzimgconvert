@@ -18,6 +18,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { ImageConverter } from "@/components/ImageConverter";
 import { UrlImageExtractor } from "@/components/UrlImageExtractor";
 import { MejorarCalidadImg } from "@/components/MejorarCalidadImg";
+import { AiImageEditor } from "@/components/AiImageEditor";
 import { ChatsImg } from "@/components/ChatsImg";
 import { SemitonoAi } from "@/components/SemitonoAi";
 import { SiteDataApi } from "@/components/SiteDataApi";
@@ -29,17 +30,31 @@ import {
   ExternalLink,
   Image as ImageIcon,
   Link as LinkIcon,
+  Paintbrush,
   Puzzle,
   Sparkles,
   Wand2,
 } from "lucide-react";
 
-type SectionKey = "convert" | "url" | "enhance" | "generate" | "semitono" | "data" | "extension";
+type SectionKey =
+  | "convert"
+  | "url"
+  | "enhance"
+  | "edit"
+  | "generate"
+  | "semitono"
+  | "data"
+  | "extension";
 
-const items: { key: SectionKey; title: string; icon: React.ComponentType<{ className?: string }> }[] = [
+const items: {
+  key: SectionKey;
+  title: string;
+  icon: React.ComponentType<{ className?: string }>;
+}[] = [
   { key: "convert", title: "Convertir / Comprimir", icon: ImageIcon },
   { key: "url", title: "Extraer desde URL", icon: LinkIcon },
   { key: "enhance", title: "Mejorar calidad IA", icon: Sparkles },
+  { key: "edit", title: "Editar imagen IA", icon: Paintbrush },
   { key: "generate", title: "Generar imagen IA", icon: Wand2 },
   { key: "semitono", title: "Semitono AI", icon: CircleDot },
   { key: "data", title: "Data Request", icon: Database },
@@ -159,6 +174,11 @@ export function Dashboard() {
             {section === "enhance" && (
               <div className="mx-auto max-w-5xl px-6 py-10">
                 <MejorarCalidadImg />
+              </div>
+            )}
+            {section === "edit" && (
+              <div className="mx-auto max-w-6xl px-6 py-10">
+                <AiImageEditor />
               </div>
             )}
             {section === "generate" && (
